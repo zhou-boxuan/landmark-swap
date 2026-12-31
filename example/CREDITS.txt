@@ -1,0 +1,17 @@
+CREDITS
+Please keep this file with the world when you share it.
+
+Example world: a part of Cambridge, England, made with Arnis 3.6.0 (https://github.com/louis-e/arnis, by Louis Erbkamm) on December 30, 2026.
+
+Map data: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright), data under the ODbL (https://opendatacommons.org/licenses/odbl/1-0/)
+Buildings: contains information from Overture Maps (https://docs.overturemaps.org/attribution/), under the ODbL
+Building data by the Arnis project (https://tiles.arnisproject.com/entries/v1/TERMS.txt)
+Ground heights: © Mapterhorn and its sources (https://mapterhorn.com/attribution), and AWS Terrain Tiles (https://registry.opendata.aws/terrain-tiles/)
+Land cover: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+Trees: Meta and World Resources Institute, High Resolution Canopy Height Maps, CC BY 4.0
+Climate: Beck et al. (2023), Scientific Data 10, 724, CC BY 4.0. Karger et al. (2017), CHELSA V2.1, CC0
+Plants: Dinerstein et al. (2017), RESOLVE Ecoregions 2017, CC BY 4.0
+Sign letters: DejaVu Sans Bold (Bitstream Vera Fonts license)
+Everything that Arnis uses is listed in the app under "License and Credits", and in https://github.com/louis-e/arnis/blob/main/src/gui/js/license.js
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.

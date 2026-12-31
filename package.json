@@ -1,0 +1,14 @@
+{
+  "name": "landmark-swap",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Swap buildings that don't look right in an Arnis Minecraft world for ones made by OpenCities contributors.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "index": "node scripts/make-index.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

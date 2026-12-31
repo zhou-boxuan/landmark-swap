@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landmark Swap</title>
+<meta name="description" content="Swap buildings in a world made by Arnis for ones that people shaped for OpenCities.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23b5452c' d='M2 7l6-5 6 5v7H2z'/%3E%3Cpath fill='%23fff' d='M6 9h4v5H6z'/%3E%3C/svg%3E">
+<style>
+:root{--sky:#c4e2ee;--bg:#fff;--ink:#16262e;--soft:#4d626c;--line:#cfdadf;--brick:#a83e27;--on:#fff;--field:#eef6f9;--bad:#8f2413}
+@supports(color:light-dark(#fff,#000)){:root{color-scheme:light dark;--sky:light-dark(#c4e2ee,#17303d);--bg:light-dark(#fff,#0f1b22);--ink:light-dark(#16262e,#e9f1f4);--soft:light-dark(#4d626c,#a6bac3);--line:light-dark(#cfdadf,#2c434f);--brick:light-dark(#a83e27,#e8795c);--on:light-dark(#fff,#1d0d08);--field:light-dark(#eef6f9,#152731);--bad:light-dark(#8f2413,#ffab96)}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;overflow-wrap:anywhere}
+.band{padding:clamp(24px,4vw,56px) max(16px,5vw)}
+.band>*{max-width:1180px;margin-inline:auto}
+header{background:var(--sky)}
+.first{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.04;margin:0 0 .4em;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+h3{font-size:19px;line-height:1.3;margin:0}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+.show{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.show figure,.pictures figure{margin:0}
+.show img{width:100%;display:block}
+.show figcaption{font-weight:600;text-align:center;font-size:16px}
+.show .small{grid-column:1/-1;text-align:center;font-size:14px;color:var(--soft);margin:0}
+button,.button{font:inherit;font-weight:600;min-height:46px;padding:9px 20px;border-radius:6px;border:2px solid var(--brick);background:var(--brick);color:var(--on);cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.button:hover{filter:brightness(1.08)}
+button:disabled{opacity:.55;cursor:default}
+.quiet{background:none;color:inherit;border-color:var(--line);font-weight:500}
+header .quiet{border-color:currentColor}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+#drop{border:2px dashed var(--soft);border-radius:8px;padding:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#drop.over{background:var(--field);border-color:var(--brick)}
+#drop span{flex-basis:100%}
+.safe{font-size:15px;margin:12px 0 0}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+dl{margin:12px 0 0;display:grid;gap:10px}
+dt{font-weight:600}
+dd{margin:0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--field);padding:3px 7px;border-radius:4px}
+dd button{min-height:36px;padding:3px 12px;font-size:15px}
+#note{font-size:18px;margin-block:18px 0}
+.bad{color:var(--bad);font-weight:600}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;margin-bottom:20px}
+.head h2{margin:0}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:inherit;width:min(320px,100%)}
+#list+details{margin-top:36px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr));gap:36px 32px}
+article{border-top:3px solid var(--line);padding-top:14px;display:flex;flex-direction:column}
+article.chosen{border-color:var(--brick)}
+.by{font-size:15px;color:var(--soft);margin:2px 0 12px}
+.pictures{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--sky);border-radius:6px;padding:12px 8px 6px;align-items:end;margin-top:auto}
+.pictures canvas{width:100%;height:300px;object-fit:contain;object-position:bottom;display:block}
+.pictures figcaption{text-align:center;font-size:15px;font-weight:600;padding-top:4px}
+.wait{background:var(--field);border-radius:6px;padding:40px 16px;text-align:center;color:var(--soft);margin:auto 0 0;max-width:none}
+.row{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-top:10px}
+.row .quiet{min-height:44px;padding:6px 14px;font-size:15px}
+.pick{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;cursor:pointer}
+.pick input{width:24px;height:24px;accent-color:var(--brick);margin:0}
+#bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:12px max(16px,5vw);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;z-index:2}
+#bar button{border-color:var(--brick)}
+#chosen{font-weight:600}
+progress{flex:1 1 160px;accent-color:var(--brick);height:12px}
+#done{background:var(--field)}
+#result ol,#result ul{padding-left:1.3em;margin:18px 0}
+#result li{margin-bottom:8px}
+#add{background:var(--sky)}
+footer{font-size:15px;color:var(--soft)}
+footer p{max-width:90ch}
+@media(max-width:600px){.pictures canvas{height:190px}}
+@media(max-width:820px){.first{grid-template-columns:minmax(0,1fr)}.show{order:2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="first">
+<div>
+<h1>Doesn’t look right? <span style="white-space:nowrap">Fix it.</span></h1>
+<p>Arnis turns any place on Earth into a Minecraft world. If a building in yours looks wrong, swap it for one that people shaped for <a href="https://opencities.dev" target="_blank" rel="noopener">OpenCities</a>: <b><span id="count"></span></b> buildings in <b><span id="places"></span></b> places.</p>
+<div id="drop">
+<span>Drop your world here, or:</span>
+<button type="button" id="choose">Choose the world’s folder</button>
+<button type="button" id="choosezip" class="quiet">Choose a zip file</button>
+</div>
+<p class="safe">Your world stays on this computer and is never changed. You get a new copy.</p>
+<p class="safe"><button type="button" id="example" class="quiet">No world yet? Try an example</button></p>
+<input type="file" id="folder" webkitdirectory multiple hidden aria-label="Choose the world’s folder">
+<input type="file" id="zip" accept=".zip" hidden aria-label="Choose a zip file">
+</div>
+<div class="show">
+<figure><img src="BEFORE" alt="A church drawn as a plain dark box without a tower"><figcaption>Made by Arnis</figcaption></figure>
+<figure><img src="AFTER" alt="The same church with its tower, tiled roof and porch"><figcaption>Swapped</figcaption></figure>
+<p class="small">St Botolph’s Church, Cambridge. Shaped by <a href="https://github.com/jasoncartwright" target="_blank" rel="noopener">jasoncartwright</a> in OpenCities.</p>
+</div>
+</div>
+<p id="note" role="status" hidden></p>
+<details>
+<summary>Where is my world?</summary>
+<dl>
+<dt>Windows: paste this into the address bar of the window that opens</dt><dd><code>%APPDATA%\.minecraft\saves</code> <button type="button" class="quiet" data-copy="%APPDATA%\.minecraft\saves">Copy</button></dd>
+<dt>Mac: press Shift + Command + G in the window that opens, and paste this</dt><dd><code>~/Library/Application Support/minecraft/saves</code> <button type="button" class="quiet" data-copy="~/Library/Application Support/minecraft/saves">Copy</button></dd>
+<dt>Linux: press Ctrl + L in the window that opens, and paste this</dt><dd><code>~/.minecraft/saves</code> <button type="button" class="quiet" data-copy="~/.minecraft/saves">Copy</button></dd>
+</dl>
+<p class="safe">Choose the folder of one world, such as “Arnis World 1”. Your browser may ask whether to “upload” it. It only reads the folder: nothing leaves your computer. Close the world in Minecraft first. It must be a world for Java Edition, made by <a href="https://github.com/louis-e/arnis" target="_blank" rel="noopener">Arnis</a>.</p>
+</details>
+</header>
+<main>
+<section class="band" id="found" hidden>
+<div class="head"><h2 id="title"></h2><input type="search" id="find" placeholder="Search by name or maker" aria-label="Search by name or maker"></div>
+<p>Compare the two pictures, and choose the buildings that you like better on the right.</p>
+<div id="list"></div>
+<details id="cannot" hidden><summary id="cannotcount"></summary><ul id="cannotlist"></ul></details>
+</section>
+<div id="bar" hidden><span id="chosen" role="status"></span><progress id="progress" max="1" hidden aria-label="Progress"></progress><button type="button" id="make">Make my new world</button></div>
+<section class="band" id="done" hidden><h2>Your new world is ready</h2><div id="result"></div></section>
+<section class="band" id="add" hidden><h2>Is a building missing here?</h2><p>People from all over the world shape these buildings, one by one. You can too: OpenCities is open to everyone, and an AI assistant such as Claude Code can do most of the work. It takes buildings in the places that it already has, and new places as well. When it’s in OpenCities, it can come into this list as well.</p><a class="button" href="https://github.com/william-wei-zhu/opencities/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">See how to add a building</a></section>
+</main>
+<footer class="band">
+<p>Map: <a href="https://opencities.dev">OpenCities</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, data under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>. Every building names its maker, license and source. A new world gets a file, CREDITS.txt, with all of them, and with the other sources of the places.</p>
+<p><a href="https://github.com/zhou-boxuan/landmark-swap">Landmark Swap</a> is a free and open project by <a href="https://github.com/zhou-boxuan">zhou-boxuan</a>. It isn’t part of Arnis or OpenCities, and neither of them made or endorses it. Building pictures here are drawn without the game’s textures.</p>
+<p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p>
+</footer>
+<script type="application/json" id="buildings">DATA</script>
+<script>CODE</script>
+</body>
+</html>
